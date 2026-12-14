@@ -268,6 +268,47 @@
     margin-top:34px;border:1px solid var(--line);border-radius:26px;padding:36px 24px;text-align:center;
     background:linear-gradient(160deg, rgba(57,255,106,.10), rgba(10,42,24,.5) 60%), var(--bg2);
   }
+  /* corner icon + half-screen drawer menu */
+  .fab-icon{
+    position:fixed;top:74px;right:14px;z-index:40;width:52px;height:52px;border-radius:50%;
+    border:2px solid rgba(57,255,106,.65);padding:0;background:#04150b;overflow:hidden;cursor:pointer;
+    box-shadow:0 0 20px rgba(57,255,106,.45), 0 8px 20px rgba(0,0,0,.45);
+  }
+  .fab-icon img{width:100%;height:100%;object-fit:cover;display:block}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:41}
+  .drawer-backdrop[hidden]{display:none}
+  .drawer{
+    position:fixed;top:0;right:0;height:100dvh;width:min(380px,92vw);z-index:42;
+    background:linear-gradient(180deg,#062015,#03130b);border-left:1px solid var(--line);
+    box-shadow:-18px 0 44px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .32s ease;
+    display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .drawer-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+  .drawer-logo .dot{width:28px;height:28px;border-radius:9px;background:radial-gradient(circle at 35% 35%, #baffce, var(--green) 55%, #0c6b2d);box-shadow:0 0 14px rgba(57,255,106,.6)}
+  .drawer-logo em{font-style:normal;color:var(--green)}
+  .drawer-close{background:none;border:1px solid var(--line);color:var(--mint);width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer}
+  .drawer-body{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .drawer-body h3{font-size:17px;font-weight:900;margin-top:8px}
+  .drawer-creator{display:flex;gap:14px;align-items:center}
+  .drawer-photos{display:flex;flex:0 0 auto}
+  .drawer-photos img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(57,255,106,.5);background:#04150b}
+  .drawer-photos img+img{margin-left:-14px}
+  .drawer-creator b{font-size:17px}
+  .drawer-creator p{color:var(--muted);font-size:14px;margin-top:2px}
+  .drawer-body .btn{justify-content:center}
+  .drawer-dl{
+    display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:800;
+    padding:13px 16px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(57,255,106,.07);color:var(--mint);font-size:15px;
+  }
+  .drawer-dl span{color:var(--muted);font-size:13px;font-weight:700}
+  .drawer-dl.primary{background:linear-gradient(180deg,#59ff84,#22c653);color:#02150a;border-color:#59ff84}
+  .drawer-dl.primary span{color:#07401c}
+  .drawer-note,.drawer-empty{color:var(--muted);font-size:13.5px;line-height:1.5}
+  .drawer-role{font-weight:800;color:var(--mint);font-size:15px;margin-top:6px}
+  @media (prefers-reduced-motion:reduce){ .drawer{transition:none} }
   .creator-photos{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
   .creator-photos img{width:165px;height:165px}
   .creator-box img{
@@ -308,6 +349,46 @@
     </nav>
   </div>
 </header>
+
+<button id="fabIcon" class="fab-icon" aria-label="Меню AbobushXR" aria-expanded="false" aria-controls="drawer">
+  <img src="creator2.jpg" alt="">
+</button>
+<div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="Меню AbobushXR">
+  <div class="drawer-head">
+    <span class="drawer-logo"><span class="dot" aria-hidden="true"></span>Abobush<em>XR</em></span>
+    <button id="drawerClose" class="drawer-close" aria-label="Закрыть меню">✕</button>
+  </div>
+  <div class="drawer-body">
+    <h3>Создатели</h3>
+    <div class="drawer-creator">
+      <div class="drawer-photos">
+        <img src="kolobok.jpg" alt="Колобок">
+        <img src="creator2.jpg" alt="Красный персонаж в короне">
+      </div>
+      <div>
+        <b>Колобок</b>
+        <p>Создатель AbobushXR</p>
+      </div>
+    </div>
+    <a class="btn" href="https://t.me/Abobushy" target="_blank" rel="noopener">Telegram создателя — @Abobushy</a>
+    <a class="btn" href="https://t.me/AbobushXR" target="_blank" rel="noopener">Канал проекта — @AbobushXR</a>
+
+    <h3>Скачать</h3>
+    <a class="drawer-dl primary" href="https://github.com/AbobushXR/AbobushXR.github.io/releases/download/v2.0.53/AbobushXR-2.0.53.apk">Скачать AbobushXR <span>2.0.53 · .apk</span></a>
+    <a class="drawer-dl" href="https://github.com/AbobushXR/AbobushXR.github.io/releases/download/v2.0.53/GilaGodot.apk">Гила VR (Godot) <span>.apk</span></a>
+    <a class="drawer-dl" href="https://github.com/AbobushXR/AbobushXR.github.io/releases/download/v2.0.53/WorldGodot.apk">VR Мир (Godot) <span>.apk</span></a>
+    <a class="drawer-dl" href="https://github.com/AbobushXR/AbobushXR.github.io/releases/download/v2.0.53/ShopGodot.apk">Магазин (Godot) <span>.apk</span></a>
+    <a class="drawer-dl" href="https://github.com/AbobushXR/AbobushXR.github.io/releases/download/v2.0.53/HeartTale.apk">Heart Tale <span>.apk</span></a>
+    <p class="drawer-note">Другие версии будут добавляться сюда по мере выхода обновлений.</p>
+
+    <h3>Команда</h3>
+    <p class="drawer-role">Модераторы</p>
+    <p class="drawer-empty">Пока пусто — добавим позже.</p>
+    <p class="drawer-role">Бета-тестеры</p>
+    <p class="drawer-empty">Пока пусто — добавим позже.</p>
+  </div>
+</aside>
 
 <main>
   <!-- HERO -->
@@ -534,6 +615,19 @@
     }, { threshold: .12 });
     revealEls.forEach(function(el){ el.classList.add('reveal'); io.observe(el); });
   }
+  var fab = document.getElementById('fabIcon');
+  var drawer = document.getElementById('drawer');
+  var backdrop = document.getElementById('drawerBackdrop');
+  function setDrawer(open){
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    fab.setAttribute('aria-expanded', String(open));
+    backdrop.hidden = !open;
+  }
+  fab.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('open')); });
+  document.getElementById('drawerClose').addEventListener('click', function(){ setDrawer(false); });
+  backdrop.addEventListener('click', function(){ setDrawer(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setDrawer(false); });
 </script>
 </body>
 </html>
