@@ -4,7 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AbobushXR — VR без шлема, твои руки — контроллеры</title>
-<meta name="description" content="AbobushXR: VR с телефона без шлема. Трекинг рук камерой, игры Lua и Godot, мультиплеер Гила 3D, ИИ-агент Джарвис, кинотеатр и любые приложения телефона в VR.">
+<meta name="description" content="AbobushXR: VR с телефона без шлема. Трекинг рук камерой, игры Lua и Godot, мультиплеер Гила 3D, ИИ-агент Джарвис, кинотеатр и любые приложения телефона в VR. Бесплатно и без регистрации.">
+<meta name="keywords" content="AbobushXR, VR без шлема, VR на телефоне, трекинг рук, Гила 3D, Godot игры, Undertale VR, Deltarune VR, Cardboard, виртуальная реальность бесплатно">
+<meta name="author" content="Колобок">
+<link rel="canonical" href="https://abobushxr.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AbobushXR">
+<meta property="og:title" content="AbobushXR — VR без шлема, твои руки — контроллеры">
+<meta property="og:description" content="VR с телефона без шлема: трекинг рук, игры Lua и Godot, мультиплеер Гила 3D, ИИ-агент Джарвис, кинотеатр и любые приложения телефона в VR. Бесплатно.">
+<meta property="og:url" content="https://abobushxr.github.io/">
+<meta property="og:image" content="https://abobushxr.github.io/kolobok.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AbobushXR — VR без шлема">
+<meta name="twitter:description" content="Трекинг рук камерой телефона, игры, мультиплеер и кино в VR. Бесплатно и без регистрации.">
+<meta name="theme-color" content="#03130b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AbobushXR",
+  "alternateName": "AbobushXR — VR без шлема",
+  "description": "VR с телефона без шлема: трекинг рук камерой, игры на Lua и Godot, мультиплеер Гила 3D, ИИ-агент Джарвис, кинотеатр и запуск любых приложений телефона в VR.",
+  "url": "https://abobushxr.github.io/",
+  "downloadUrl": "https://github.com/AbobushXR/AbobushXR.github.io/releases/download/v2.0.53/AbobushXR-2.0.53.apk",
+  "operatingSystem": "Android",
+  "applicationCategory": "GameApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+  "author": {
+    "@type": "Person",
+    "name": "Колобок",
+    "url": "https://t.me/Abobushy"
+  },
+  "sameAs": [
+    "https://t.me/Abobushy",
+    "https://t.me/AbobushXR",
+    "https://github.com/AbobushXR/AbobushXR.github.io"
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#03130b;
@@ -226,6 +264,18 @@
     border:1px dashed rgba(57,255,106,.30);animation:spin 28s linear infinite;pointer-events:none;
   }
   @keyframes spin{to{transform:rotate(360deg)}}
+  .creator-box{
+    margin-top:34px;border:1px solid var(--line);border-radius:26px;padding:36px 24px;text-align:center;
+    background:linear-gradient(160deg, rgba(57,255,106,.10), rgba(10,42,24,.5) 60%), var(--bg2);
+  }
+  .creator-box img{
+    width:190px;height:190px;object-fit:cover;border-radius:50%;
+    border:3px solid rgba(57,255,106,.5);
+    box-shadow:0 0 34px rgba(57,255,106,.35), 0 18px 40px rgba(0,0,0,.45);
+  }
+  .creator-box h3{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-top:16px}
+  .creator-box p{color:var(--muted);line-height:1.6;max-width:32em;margin:10px auto 0}
+  .creator-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
   .plus-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
   .plus-grid .card p b{color:var(--mint)}
   @media (max-width:720px){ .plus-grid{grid-template-columns:1fr} }
@@ -251,6 +301,7 @@
       <a href="#features">Возможности</a>
       <a href="#plus">Плюсы</a>
       <a href="#yourgames">Твои игры</a>
+      <a href="#creator">Создатель</a>
       <a class="btn primary small" href="#download">Скачать</a>
     </nav>
   </div>
@@ -422,6 +473,19 @@
       <div class="step">
         <h3>Играй</h3>
         <p>Игра открывается большим окном перед тобой. Нужен запущенный Shizuku с доступом к AbobushXR — приложение напомнит, если он выключен.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR -->
+  <section id="creator" class="wrap">
+    <div class="creator-box">
+      <img src="kolobok.jpg" alt="Колобок — создатель AbobushXR" width="190" height="190">
+      <h3>Колобок</h3>
+      <p>Создатель AbobushXR. Придумывает игры, собирает версии и отвечает в канале проекта. Напиши ему — он на связи.</p>
+      <div class="creator-links">
+        <a class="btn primary" href="https://t.me/Abobushy" target="_blank" rel="noopener">Создатель в Telegram — @Abobushy</a>
+        <a class="btn" href="https://t.me/AbobushXR" target="_blank" rel="noopener">Канал проекта — @AbobushXR</a>
       </div>
     </div>
   </section>
