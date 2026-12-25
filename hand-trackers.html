@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трекеры рук Neon Saber VR — печать</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  html,body { margin:0; padding:0; background:#fff; color:#000; font-family: Arial, Helvetica, sans-serif; }
+  .toolbar { padding:14px; text-align:center; border-bottom:1px solid #000; }
+  .toolbar button { font-size:18px; padding:10px 22px; cursor:pointer; }
+  .toolbar p { font-size:14px; margin:8px 0 0; }
+  .sheet { width:190mm; margin:0 auto; padding:8mm 0; }
+  .marker-row { display:flex; justify-content:space-between; gap:10mm; }
+  .marker { width:88mm; text-align:center; }
+  .marker svg { width:88mm; height:88mm; display:block; border:0; }
+  .marker .label { font-size:20px; font-weight:bold; margin-top:5mm; letter-spacing:1px; }
+  .marker .sub { font-size:13px; margin-top:2mm; }
+  .cut { border-top:1px dashed #000; margin:8mm 0; }
+  .help { font-size:13px; line-height:1.5; margin-top:6mm; }
+  @media print {
+    .toolbar { display:none; }
+    .sheet { width:auto; padding:0; }
+    .marker svg { width:85mm; height:85mm; }
+    .marker { width:85mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">🖨 Печать (чёрно-белая)</button>
+  <p>Печатай на обычном чёрно-белом принтере, лист A4. Вырежи квадраты и наклей на картон.</p>
+</div>
+
+<div class="sheet">
+  <div class="marker-row">
+    <div class="marker">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="100" height="100" fill="#000"/>
+        <rect x="18" y="18" width="64" height="64" fill="#fff"/>
+        <!-- Pattern A: X + center -->
+        <rect x="32" y="32" width="12" height="12" fill="#000"/>
+        <rect x="56" y="32" width="12" height="12" fill="#000"/>
+        <rect x="44" y="44" width="12" height="12" fill="#000"/>
+        <rect x="32" y="56" width="12" height="12" fill="#000"/>
+        <rect x="56" y="56" width="12" height="12" fill="#000"/>
+      </svg>
+      <div class="label">A — ЛЕВАЯ САБЛЯ</div>
+      <div class="sub">красная</div>
+    </div>
+    <div class="marker">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="100" height="100" fill="#000"/>
+        <rect x="18" y="18" width="64" height="64" fill="#fff"/>
+        <!-- Pattern B: plus -->
+        <rect x="44" y="32" width="12" height="12" fill="#000"/>
+        <rect x="32" y="44" width="12" height="12" fill="#000"/>
+        <rect x="56" y="44" width="12" height="12" fill="#000"/>
+        <rect x="44" y="56" width="12" height="12" fill="#000"/>
+      </svg>
+      <div class="label">B — ПРАВАЯ САБЛЯ</div>
+      <div class="sub">голубая</div>
+    </div>
+  </div>
+
+  <div class="cut"></div>
+  <div class="help">
+    <b>Как пользоваться:</b><br>
+    1. Вырежи оба квадрата и наклей на плотный картон (или приклей к ручкам/палочкам).<br>
+    2. В игре Neon Saber VR нажми <b>«ТРЕКЕРЫ РУК: ВКЛ»</b> и разреши доступ к камере.<br>
+    3. Держи маркеры перед камерой телефона — маркер A ведёт левую саблю, маркер B — правую.<br>
+    4. Маркеры должны быть хорошо освещены, без бликов; фон — светлый.<br>
+    5. Выключается той же кнопкой (камера перестаёт работать).
+  </div>
+</div>
+</body>
+</html>
